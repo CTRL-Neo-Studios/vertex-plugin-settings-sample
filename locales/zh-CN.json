@@ -1,0 +1,67 @@
+{
+  "plugins": {
+    "settings-sample": {
+      "config": {
+        "goal": "目标",
+        "goalHelp": "一篇笔记应有的量。",
+        "goalInfo": "工作区可以设置自己的目标：小说的章节和日记的条目需要不同的目标。",
+        "units": "计数",
+        "words": "词",
+        "characters": "字符",
+        "showInStatusBar": "在状态栏中显示",
+        "label": "标签",
+        "labelHelp": "状态栏在计数前显示的文字。",
+        "doneColor": "达成时的颜色",
+        "doneColorHelp": "笔记达到目标后状态栏文字的颜色。",
+        "folder": "文件夹",
+        "folderHelp": "只计入其中的笔记。留空：所有笔记。",
+        "folderInfo": "只有受信任的工作区才能设置自己的文件夹：文件夹这类设置不应由陌生人的工作区替你决定。",
+        "ignoredTags": "忽略的标签",
+        "ignoredTagsHelp": "带有这些标签（或其下级标签）的笔记不计入。"
+      },
+      "status": {
+        "words": "{label}：{count} / {goal} 词",
+        "characters": "{label}：{count} / {goal} 字符"
+      },
+      "page": {
+        "nav": "写作目标",
+        "title": "写作目标",
+        "resetAll": "全部重置"
+      },
+      "preview": {
+        "title": "预览",
+        "description": "按上面的设置，状态栏的样子。",
+        "count": "计数为",
+        "countHelp": "拖动查看进度条填充，以及达成目标后的颜色。"
+      },
+      "milestones": {
+        "title": "里程碑",
+        "description": "通往目标途中的节点，经过后在状态栏中显示其名称。",
+        "info": "里程碑适用于所有工作区，保存在插件自己的数据中，而不是设置里。",
+        "add": "添加里程碑",
+        "search": "搜索里程碑",
+        "empty": "还没有里程碑。",
+        "all": "全部",
+        "under": "目标之前",
+        "over": "达到或超过目标",
+        "remove": "移除（{count}）",
+        "removeConfirm": "移除 {count} 个里程碑？",
+        "removeOne": "移除",
+        "halfway": "过半",
+        "at": "位置",
+        "note": "显示的文字"
+      },
+      "token": {
+        "title": "令牌",
+        "description": "保存在系统钥匙串中，从不写入设置文件。",
+        "info": "密钥的示例：用于向某个服务发送进度的令牌。本插件只保存它。Vertex 只显示它已保存。",
+        "label": "服务令牌",
+        "saved": "已保存",
+        "placeholder": "粘贴令牌",
+        "save": "保存",
+        "delete": "删除令牌",
+        "failed": "无法使用钥匙串：{error}"
+      }
+    }
+  }
+}

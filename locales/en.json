@@ -1,0 +1,67 @@
+{
+  "plugins": {
+    "settings-sample": {
+      "config": {
+        "goal": "Goal",
+        "goalHelp": "How much a note should have.",
+        "goalInfo": "A workspace can set its own: a novel's chapters and a journal's entries want different goals.",
+        "units": "Count",
+        "words": "Words",
+        "characters": "Characters",
+        "showInStatusBar": "Show in the status bar",
+        "label": "Label",
+        "labelHelp": "What the status bar puts before the count.",
+        "doneColor": "Colour when reached",
+        "doneColorHelp": "The status bar's text once the note has its goal.",
+        "folder": "Folder",
+        "folderHelp": "Only notes in it count. Empty: every note.",
+        "folderInfo": "Only a trusted workspace can set its own folder: a folder is the kind of setting a stranger's workspace shouldn't choose for you.",
+        "ignoredTags": "Ignored tags",
+        "ignoredTagsHelp": "Notes with one of these (or a tag under it) don't count."
+      },
+      "status": {
+        "words": "{label}: {count} / {goal} words",
+        "characters": "{label}: {count} / {goal} characters"
+      },
+      "page": {
+        "nav": "Writing goal",
+        "title": "Writing goal",
+        "resetAll": "Reset all"
+      },
+      "preview": {
+        "title": "Preview",
+        "description": "How the status bar reads, with the settings above.",
+        "count": "At a count of",
+        "countHelp": "Drag to see the bar fill and the colour once the goal is reached."
+      },
+      "milestones": {
+        "title": "Milestones",
+        "description": "Points on the way to the goal, named in the status bar once passed.",
+        "info": "Milestones are kept for every workspace, in the plugin's own data rather than its settings.",
+        "add": "Add milestone",
+        "search": "Search milestones",
+        "empty": "No milestones yet.",
+        "all": "All",
+        "under": "Before the goal",
+        "over": "At or past it",
+        "remove": "Remove ({count})",
+        "removeConfirm": "Remove {count} milestone(s)?",
+        "removeOne": "Remove",
+        "halfway": "Halfway",
+        "at": "At",
+        "note": "What to say"
+      },
+      "token": {
+        "title": "Token",
+        "description": "Kept in your system's keychain, never in a settings file.",
+        "info": "A sample of a secret: a token for a service you'd send your progress to. This plugin only stores it. Vertex shows it only as saved.",
+        "label": "Service token",
+        "saved": "Saved",
+        "placeholder": "Paste a token",
+        "save": "Save",
+        "delete": "Delete the token",
+        "failed": "Couldn't use the keychain: {error}"
+      }
+    }
+  }
+}

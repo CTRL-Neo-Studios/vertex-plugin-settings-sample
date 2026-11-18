@@ -1,0 +1,79 @@
+{
+  "id": "settings-sample",
+  "name": "Writing goal",
+  "version": "0.1.0",
+  "description": "A word goal for the open note in its status bar, with milestones on the way: a sample of every kind of plugin setting.",
+  "icon": "i-lucide-target",
+  "author": "CTRL Neo Studios",
+  "repository": "https://github.com/CTRL-Neo-Studios/vertex-plugin-settings-sample",
+  "apiVersion": 1,
+  "windows": ["session", "settings"],
+  "permissions": ["secrets"],
+  "config": {
+    "overridable": {
+      "goal": "workspace",
+      "folder": "trustedWorkspace"
+    },
+    "schema": [
+      {
+        "key": "goal",
+        "type": "number",
+        "label": "plugins.settings-sample.config.goal",
+        "description": "plugins.settings-sample.config.goalHelp",
+        "info": "plugins.settings-sample.config.goalInfo",
+        "default": 500,
+        "min": 50,
+        "max": 10000,
+        "step": 50
+      },
+      {
+        "key": "units",
+        "type": "select",
+        "label": "plugins.settings-sample.config.units",
+        "options": [
+          {"value": "words", "label": "plugins.settings-sample.config.words"},
+          {"value": "characters", "label": "plugins.settings-sample.config.characters"}
+        ],
+        "default": "words"
+      },
+      {
+        "key": "showInStatusBar",
+        "type": "switch",
+        "label": "plugins.settings-sample.config.showInStatusBar",
+        "default": true
+      },
+      {
+        "key": "label",
+        "type": "text",
+        "label": "plugins.settings-sample.config.label",
+        "description": "plugins.settings-sample.config.labelHelp",
+        "placeholder": "Goal",
+        "default": "Goal"
+      },
+      {
+        "key": "doneColor",
+        "type": "color",
+        "label": "plugins.settings-sample.config.doneColor",
+        "description": "plugins.settings-sample.config.doneColorHelp",
+        "default": "#22c55e"
+      },
+      {
+        "key": "folder",
+        "type": "path",
+        "kind": "folder",
+        "label": "plugins.settings-sample.config.folder",
+        "description": "plugins.settings-sample.config.folderHelp",
+        "info": "plugins.settings-sample.config.folderInfo",
+        "default": ""
+      },
+      {
+        "key": "ignoredTags",
+        "type": "list",
+        "label": "plugins.settings-sample.config.ignoredTags",
+        "description": "plugins.settings-sample.config.ignoredTagsHelp",
+        "placeholder": "draft",
+        "default": []
+      }
+    ]
+  }
+}
