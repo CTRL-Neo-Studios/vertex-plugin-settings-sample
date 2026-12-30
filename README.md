@@ -10,7 +10,8 @@ every kind of setting a plugin can have, built with
   count (empty: every note) and tags that don't. A workspace can set its own goal; only a trusted one can set its own
   folder.
 - **Milestones**, on the same page: points on the way, each with what the status bar says once you pass it. Search
-  them, filter them by where they sit against the goal, remove several at once.
+  them, filter them by where they sit against the goal, remove several at once. Edits use the latest device-local
+  list so changes in another window aren't lost. An unreadable list shows an error instead of saving over it.
 - **A token**, kept in your system's keychain: a sample of a secret, which this plugin only stores. It asks for the
   `secrets` permission for that, and nothing else.
 
@@ -34,6 +35,12 @@ Settings → Plugins → Install…, and paste `https://github.com/CTRL-Neo-Stud
 
 ## Develop
 
+The shared update API is unreleased. Check out Vertex alongside this project as `../vertex` and build its SDK first:
+
+```sh
+(cd ../vertex && bun install --frozen-lockfile && cd packages/vertex-plugin && bun run build)
+```
+
 ```sh
 bun install
 bun test            # counting, which notes count, milestones
@@ -42,4 +49,5 @@ bun run build       # dist/ (with this README) and plugin.zip
 ```
 
 Install `dist/` in Vertex (Settings → Plugins → Install… ▾ → From a folder) and run `bunx vite build --watch`.
-Releases: push a tag with `plugin.json`'s version (`v0.1.0`).
+This checkout requires Vertex `1.0.0-beta.2` or later. Before releasing, pin `VERTEX_SDK_REVISION` to the reviewed
+commit SHA and provide `VERTEX_DEPENDENCIES_TOKEN` for a private checkout. Tag the plugin version.

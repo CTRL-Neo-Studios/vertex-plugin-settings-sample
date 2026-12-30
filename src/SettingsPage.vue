@@ -34,7 +34,7 @@ const filters = computed<SettingsListFilter<Milestone>[]>(() => [
     {id: 'under', label: t(key('milestones.under')), test: m => m.at < config.value.goal},
     {id: 'over', label: t(key('milestones.over')), test: m => m.at >= config.value.goal},
 ])
-const remove = (gone: Milestone[]) => props.milestones.save(props.milestones.list.value.filter(m => !gone.some(g => g.id === m.id)))
+const remove = (gone: Milestone[]) => props.milestones.change(current => current.filter(m => !gone.some(g => g.id === m.id)))
 const actions = computed<SettingsListAction<Milestone>[]>(() => [{
     id: 'remove',
     label: count => t(key('milestones.remove'), {count}),
@@ -43,8 +43,11 @@ const actions = computed<SettingsListAction<Milestone>[]>(() => [{
     confirm: count => t(key('milestones.removeConfirm'), {count}),
     run: remove,
 }])
-const add = () => props.milestones.save([...props.milestones.list.value, {id: crypto.randomUUID(), at: Math.round(config.value.goal / 2), note: t(key('milestones.halfway'))}])
-const update = (id: string, patch: Partial<Milestone>) => props.milestones.save(props.milestones.list.value.map(m => (m.id === id ? {...m, ...patch} : m)))
+function add() {
+    const milestone = {id: crypto.randomUUID(), at: Math.round(config.value.goal / 2), note: t(key('milestones.halfway'))}
+    return props.milestones.change(current => [...current, milestone])
+}
+const update = (id: string, patch: Partial<Milestone>) => props.milestones.change(current => current.map(m => (m.id === id ? {...m, ...patch} : m)))
 
 // The token: written to the keychain, shown only as saved, deleted. Each call needs the `secrets` permission.
 const TOKEN = 'token'
@@ -107,6 +110,7 @@ const forget = () => attempt(async () => {
                 <template #actions>
                     <UButton size="xs" color="neutral" variant="ghost" icon="i-lucide-plus" :label="t(key('milestones.add'))" data-sample-add @click="add"/>
                 </template>
+                <UAlert v-if="milestones.error.value" color="error" :title="milestones.error.value"/>
                 <SettingsList
                     v-model:query="query"
                     :items

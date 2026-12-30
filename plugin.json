@@ -1,12 +1,13 @@
 {
   "id": "settings-sample",
   "name": "Writing goal",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "A word goal for the open note in its status bar, with milestones on the way: a sample of every kind of plugin setting.",
   "icon": "i-lucide-target",
   "author": "CTRL Neo Studios",
   "repository": "https://github.com/CTRL-Neo-Studios/vertex-plugin-settings-sample",
   "apiVersion": 1,
+  "minAppVersion": "1.0.0-beta.2",
   "windows": ["session", "settings"],
   "permissions": ["secrets"],
   "config": {
